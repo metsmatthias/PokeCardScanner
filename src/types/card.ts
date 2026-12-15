@@ -147,3 +147,12 @@ export interface SaveCard {
 export interface UserSettings {
     currency: 'EUR' | 'USD'
 }
+
+export interface CollectionContextType {
+    collection: SaveCard[];
+    currency: 'EUR' | 'USD';
+    loading: boolean;
+    addCard: (card: PokeCard) => Promise<void>;
+    removeCard: (id: string) => Promise<void>;
+    toggleCurrency: () => Promise<void>;
+}
