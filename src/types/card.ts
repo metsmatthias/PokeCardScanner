@@ -136,12 +136,12 @@ export interface Ability {
 }
 
 export interface SaveCard {
-    id: number,
-    card_id: number,
+    id: string, 
+    card_id: string, //api id is string: bv. "base1-4"
     name: string,
     image_url: string,
-    price_eur: number,
-    price_usd: number
+    price_eur?: number,
+    price_usd?: number
 }
 
 export interface UserSettings {
