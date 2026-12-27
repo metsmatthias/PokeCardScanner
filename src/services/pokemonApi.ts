@@ -6,7 +6,7 @@ export const searchCards = async(query: string): Promise<PokeCard[]> => {
     }
 
     try {
-        const URL = `https://api.pokemontcg.io/v2/cards?q=name:"${encodeURIComponent(query)}"*&pageSize=20` //* zorgt dat pika ook pikachu vind
+        const URL = `https://api.pokemontcg.io/v2/cards?q=name:${encodeURIComponent(query)}*&pageSize=20` //* zorgt dat pika ook pikachu vind
         const response = await fetch(URL);
         if (!response.ok) {
             throw new Error(`API error: ${response.status}`);

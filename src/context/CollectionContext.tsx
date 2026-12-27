@@ -1,7 +1,7 @@
 import { loadSettings, saveSettings } from "@/services/storage";
 import { addCardToSupabase, fetchCollectionFromSupabase, removeCardFromSupabase } from "@/services/supabase";
 import { CollectionContextType, PokeCard, SaveCard } from "@/types/card";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 
 export const CollectionContext = React.createContext<CollectionContextType | undefined>(undefined);
 
@@ -24,7 +24,7 @@ export const CollectionProvider = ({children}: {children: React.ReactNode}) => {
   const removeCard = async(id: string) => {
         const removedCard = await removeCardFromSupabase(id);
         if (removedCard) {
-            setCollection((cards) => cards.filter((c) => c.card_id !== id));
+            setCollection((cards) => cards.filter((c) => c.id !== id));
         }
     }
 
@@ -60,4 +60,10 @@ export const CollectionProvider = ({children}: {children: React.ReactNode}) => {
   )
 }
 
-export const useCollection = () => {}
+export const useCollection = () => {
+  const context = useContext(CollectionContext);
+  if (!context) {
+    throw new Error('Could not find collection')
+  }
+  return context;
+}
