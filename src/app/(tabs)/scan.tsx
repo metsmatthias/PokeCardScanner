@@ -25,7 +25,6 @@ const ScanScreen = () => {
   const [showCamera, setShowCamera] = useState<boolean>(false);
   const { addCard, currency } = useCollection();
   const isEur = currency === "EUR";
-  const symbol = isEur ? "€" : "$";
 
   const handleSearch = async () => {
     if (query.trim() === "") {
@@ -39,7 +38,7 @@ const ScanScreen = () => {
       const results = await searchCards(query.trim());
       setResults(results);
     } catch (error) {
-      setError("Fout bij het zoeken van de card");
+      setError("Something went wrong with searching for card");
     } finally {
       setLoading(false);
     }
@@ -59,6 +58,11 @@ const ScanScreen = () => {
       }
       setResults(found);
     } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.";
+      Alert.alert("Search failed", message);
       setError("Error searching for card");
     } finally {
       setLoading(false);

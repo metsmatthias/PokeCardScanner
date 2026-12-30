@@ -12,19 +12,24 @@ export const searchCards = async (
       : `name:${cleanQuery}*`;
 
     const apiQuery = number //als er een nummer is gelezen wordt beide naam en nummer gezocht
-      ? `name:${namePart}* number:${number}`
+      ? `${namePart} number:${number}`
       : namePart;
 
     const URL = `https://api.pokemontcg.io/v2/cards?q=${encodeURIComponent(apiQuery)}&pageSize=20`; // zorgt dat pika ook pikachu vind
     const response = await fetch(URL);
     if (!response.ok) {
+      if (response.status >= 500) {
+        throw new Error(
+          "The Pokémon TCG API is temporarily overloaded. Please try again in a moment.",
+        );
+      }
       throw new Error(`API error: ${response.status}`);
     }
     const json: Root = await response.json();
     return json.data;
   } catch (error) {
     console.error("Error searching cards:", error);
-    return [];
+    throw error;
   }
 };
 

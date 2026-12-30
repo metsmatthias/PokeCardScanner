@@ -12,10 +12,11 @@ const Index = () => {
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const isEur = currency === "EUR";
   const symbol = isEur ? "€" : "$";
-  const totalValue = collection.reduce((sum, item) => {
-    const price = isEur ? item.price_eur : item.price_usd;
-    return sum + (price ?? 0);
-  }, 0);
+  const totalWorthEur = collection.reduce(
+    (sum, card) => sum + (card.price_eur ?? 0),
+    0,
+  );
+  const totalWorth = currency === "USD" ? totalWorthEur * 1.1 : totalWorthEur;
 
   const filteredCollection = collection
     .filter((item) => {
@@ -59,7 +60,7 @@ const Index = () => {
         <View style={{ alignItems: "flex-end" }}>
           <Text style={styles.summaryLabel}>Total worth</Text>
           <Text style={styles.summaryValue}>
-            {symbol} {totalValue.toFixed(2)}
+            {symbol} {totalWorth.toFixed(2)}
           </Text>
         </View>
       </View>

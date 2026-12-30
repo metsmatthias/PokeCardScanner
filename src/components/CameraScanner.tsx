@@ -16,6 +16,7 @@ interface CameraScannerProps {
 export default function CameraScanner({ onCardScanned }: CameraScannerProps) {
   const [facing, setFacing] = useState<CameraType>("back");
   const [permission, requestPermission] = useCameraPermissions();
+  const [isScanning, setIsScanning] = useState(false);
   const cameraRef = useRef<CameraView>(null);
   if (!permission) {
     // Camera permissions are still loading.
@@ -39,6 +40,7 @@ export default function CameraScanner({ onCardScanned }: CameraScannerProps) {
     formData.append("base64Image", `data:image/jpeg;base64,${base64Image}`);
     formData.append("apikey", "K8176571972729688957");
     formData.append("language", "eng");
+    formData.append("OCREngine", "2");
 
     const response = await fetch("https://api.ocr.space/parse/image", {
       method: "POST",
@@ -50,47 +52,63 @@ export default function CameraScanner({ onCardScanned }: CameraScannerProps) {
   };
 
   const takePicture = async () => {
-    if (!cameraRef.current) return;
+    if (!cameraRef.current || isScanning) return;
+    setIsScanning(true);
 
-    const photo = await cameraRef.current.takePictureAsync({
-      base64: true,
-      quality: 0.6,
-    });
-    if (!photo?.base64) return;
+    try {
+      const photo = await cameraRef.current.takePictureAsync({
+        base64: true,
+        quality: 0.6,
+        skipProcessing: false,
+      });
+      if (!photo?.base64) return;
 
-    // 1. Lees alle tekst van de foto
-    const text = await readTextFromImage(photo.base64);
-    console.log("Gelezen tekst:", text);
+      // alle text van foto lezen
+      const text = await readTextFromImage(photo.base64);
+      console.log("Gelezen tekst:", text);
 
-    // 2. Zoek het kaartnummer (bv 58/102 en RC28/RC32)
-    const numberMatch = text.match(/([A-Z]{0,2}\d+)\s*\/\s*([A-Z]{0,2}\d+)/);
-    const cardNumber = numberMatch ? numberMatch[1] : "";
+      // zoek op bv 58/102 en RC28/RC32
+      const numberMatch = text.match(/([A-Z]{0,2}\d+)\s*\/\s*([A-Z]{0,2}\d+)/);
+      const cardNumber = numberMatch ? numberMatch[1] : "";
 
-    // 3. Pak de eerste normale regel als kaartnaam (bijv. "Flareon")
-    const lines = text
-      .split("\n")
-      .map((l) =>
-        l
-          .replace(/^(BASIC|BASIS|STAGE\s*\d?|MEGA|EX|GX|VMAX|VSTAR)\b\s*/i, "")
-          .replace(/\s+(EX|EY|GX|B)$/i, "")
-          .trim(),
-      )
-      .filter((l) => l.length > 2 && !/^(HP|\d)/i.test(l));
+      // regel als kaartnaam
+      const lines = text
+        .split("\n")
+        .map((l) =>
+          l
+            .replace(
+              /^(BASIC|BASIS|STAGE\s*\d?|MEGA|EX|GX|VMAX|VSTAR)\b\s*/i,
+              "",
+            )
+            .replace(/\s+(EX|EY|GX|B)$/i, "")
+            .trim(),
+        )
+        .filter((l) => l.length > 2 && !/^(HP|\d)/i.test(l));
 
-    const cardName = lines[0];
+      const cardName = lines[0];
 
-    if (!cardName) {
+      if (!cardName) {
+        Alert.alert("Could not read card");
+        return;
+      }
+
+      console.log("Found:", { name: cardName, number: cardNumber });
+      onCardScanned(cardName, cardNumber);
+    } catch (error) {
       Alert.alert("Could not read card");
-      return;
+    } finally {
+      setIsScanning(false);
     }
-
-    console.log("Found:", { name: cardName, number: cardNumber });
-    onCardScanned(cardName, cardNumber);
   };
 
   return (
     <View style={styles.container}>
-      <CameraView style={styles.camera} facing={facing} ref={cameraRef} />
+      <CameraView
+        style={styles.camera}
+        facing={facing}
+        ref={cameraRef}
+        autofocus="on"
+      />
 
       <View style={styles.overlay} pointerEvents="none">
         <View style={styles.cardFrame} />
@@ -98,7 +116,9 @@ export default function CameraScanner({ onCardScanned }: CameraScannerProps) {
 
       <View style={styles.buttonContainer}>
         <TouchableOpacity style={styles.captureButton} onPress={takePicture}>
-          <Text style={styles.captureText}>Scan card</Text>
+          <Text style={styles.captureText}>
+            {isScanning ? "Scanning..." : "Scan card"}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
