@@ -1,15 +1,14 @@
-import { NativeTabs } from 'expo-router/native-tabs';
-
+import { NativeTabs } from "expo-router/native-tabs";
 
 const TabLayout = () => {
   return (
     <NativeTabs>
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Collectie</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Collection</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="house.fill" md="home" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="scan">
-        <NativeTabs.Trigger.Label>Scannen</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Scan</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="camera.fill" md="camera_alt" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="settings">
@@ -18,6 +17,6 @@ const TabLayout = () => {
       </NativeTabs.Trigger>
     </NativeTabs>
   );
-}
+};
 
 export default TabLayout;

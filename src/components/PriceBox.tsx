@@ -15,14 +15,14 @@ const PriceBox = ({priceEur, priceDollar}: PriceProps) => {
   if (price !== undefined) {
     return (
         <View style={styles.container}>
-            <Text>{symbol} {price.toFixed(2)} </Text>
+            <Text style={styles.price}>{symbol} {price.toFixed(2)} </Text>
         </View>
     )
   }
   else {
     return (
         <View style={styles.container}>
-            <Text>Not available</Text>
+            <Text style={styles.label}>Not available</Text>
         </View>
     )
   }
@@ -30,7 +30,32 @@ const PriceBox = ({priceEur, priceDollar}: PriceProps) => {
 };
 
 const styles = StyleSheet.create({
-    container: {flexDirection: "column", flex: 1}
+  container: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 14,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    alignItems: "center",
+    gap: 4,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 2,
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#64748B",
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+  },
+  price: {
+    fontSize: 22,
+    fontWeight: "800",
+    color: "#16A34A",
+  },
 });
 
 export default PriceBox;

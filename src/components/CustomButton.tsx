@@ -10,7 +10,7 @@ interface CustomButtonProps {
 const CustomButton = ({title, onPress, variant = 'primary', disabled = false}: CustomButtonProps) => {
   
   return (
-    <TouchableOpacity style={[styles.button, variant === 'danger' && styles.danger, variant === 'secondary' && styles.secondary]} onPress={onPress} disabled={disabled} activeOpacity={0.5}>{/* && als voorwaarde waar is geeft die de stijl terug*/}
+    <TouchableOpacity style={[styles.button, variant === 'danger' && styles.button, variant === 'secondary' && styles.secondary]} onPress={onPress} disabled={disabled} activeOpacity={0.5}>{/* && als voorwaarde waar is geeft die de stijl terug*/}
         <Text>{title}</Text>
     </TouchableOpacity>
   )
@@ -18,17 +18,37 @@ const CustomButton = ({title, onPress, variant = 'primary', disabled = false}: C
 };
 
 const styles = StyleSheet.create({
-    text: {color: "#FFFFFF", fontWeight: "600", fontSize: 15},
-    button: {
-        padding: 15,
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: "#E3350D",
-        borderWidth: 1,
-        borderColor: "black",
-        borderRadius: 10},
-    danger: {backgroundColor: "#DC2626"},
-    secondary: {backgroundColor: "#E2E8F0"}
+  button: {
+    backgroundColor: "#EF4444",
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#EF4444",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  secondary: {
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1.5,
+    borderColor: "#CBD5E1",
+    shadowOpacity: 0,
+    elevation: 0,
+  },
+  text: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  secondaryText: {
+    color: "#0F172A",
+  },
+  disabled: {
+  opacity: 0.5,
+},
 });
 
 export default CustomButton;

@@ -34,23 +34,47 @@ const CardItem = ({name, imageUrl, priceEur, priceDollar, subtitle, onPress}: Ca
 };
 
 const styles = StyleSheet.create({
-    text: {color: "#FFFFFF", fontWeight: "600", fontSize: 15},
-    card: {
-        flexDirection: "row",
-        padding: 12,
-        alignItems: 'center',
-        backgroundColor: "#FFFFFF",
-        borderColor: "black",
-        borderRadius: 12,
-        marginBottom: 10
-    },
-    image: { width: 60, height: 84, marginRight: 14},
-    info: {
-        flex: 1,
-        gap: 6
-    },
-    name: {color: "#0F172A", fontWeight: "700", fontSize: 16},
-    subtitle: {color: "#64748B", fontSize: 13}
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 14,
+    padding: 12,
+    gap: 14,
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  image: {
+    width: 60,
+    height: 84,
+    borderRadius: 6,
+    backgroundColor: "#F1F5F9",
+  },
+  info: {
+    flex: 1,
+    justifyContent: "center",
+    gap: 6,
+  },
+  name: {
+    fontSize: 17,
+    fontWeight: "700",
+    color: "#0F172A",
+  },
+  price: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#16A34A",
+  },
+  subtitle: {
+  fontSize: 13,
+  color: "#64748B",
+  fontWeight: "500",
+},
 });
 
 export default CardItem;
