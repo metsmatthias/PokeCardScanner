@@ -15,7 +15,7 @@ const CardmarketSection = (card: CardmarketSectionProps) => {
   if (!card || !card.cardmarket?.prices) return null;
 
   const formatEur = (value?: number | null) => {
-    if (value == null) {
+    if (value == null || value === 0) {
       return "-";
     }
     if (currency === "USD") {
