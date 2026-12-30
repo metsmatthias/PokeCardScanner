@@ -162,5 +162,6 @@ export interface CollectionContextType {
   loading: boolean;
   addCard: (card: PokeCard) => Promise<void>;
   removeCard: (id: string) => Promise<void>;
+  clearCollection: () => Promise<void>;
   toggleCurrency: () => Promise<void>;
 }

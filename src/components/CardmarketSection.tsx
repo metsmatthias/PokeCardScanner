@@ -1,3 +1,4 @@
+import { useCollection } from "@/context/CollectionContext";
 import { Cardmarket } from "@/types/card";
 import { Linking, StyleSheet, Text, View } from "react-native";
 import CustomButton from "./CustomButton";
@@ -7,12 +8,18 @@ interface CardmarketSectionProps {
   cardmarket?: Cardmarket | null;
 }
 
+const USD_RATE = 1.1; //api gebruikt standaard EUR voor cardmarket prijzen. dus worden ze hier manueel omgevormd
+
 const CardmarketSection = (card: CardmarketSectionProps) => {
+  const { currency } = useCollection();
   if (!card || !card.cardmarket?.prices) return null;
 
   const formatEur = (value?: number | null) => {
     if (value == null) {
       return "-";
+    }
+    if (currency === "USD") {
+      return "$ " + (value * USD_RATE).toFixed(2);
     }
     return "€ " + value.toFixed(2);
   };

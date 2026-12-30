@@ -2,31 +2,31 @@ import { useCollection } from "@/context/CollectionContext";
 import { StyleSheet, Text, View } from "react-native";
 
 interface PriceProps {
-    priceEur?: number,
-    priceDollar?: number;
+  priceEur?: number;
+  priceDollar?: number;
 }
 
-const PriceBox = ({priceEur, priceDollar}: PriceProps) => {
-  const {currency} = useCollection();
-  const isEur = currency === 'EUR';
+const PriceBox = ({ priceEur, priceDollar }: PriceProps) => {
+  const { currency } = useCollection();
+  const isEur = currency === "EUR";
   const price = isEur ? priceEur : priceDollar;
-  const symbol = isEur ? '€' : '$';
+  const symbol = isEur ? "€" : "$";
 
   if (price !== undefined) {
     return (
-        <View style={styles.container}>
-            <Text style={styles.price}>{symbol} {price.toFixed(2)} </Text>
-        </View>
-    )
-  }
-  else {
+      <View style={styles.container}>
+        <Text style={styles.price}>
+          {price != null ? `${symbol} ${price.toFixed(2)}` : "N/A"}{" "}
+        </Text>
+      </View>
+    );
+  } else {
     return (
-        <View style={styles.container}>
-            <Text style={styles.label}>Not available</Text>
-        </View>
-    )
+      <View style={styles.container}>
+        <Text style={styles.label}>Not available</Text>
+      </View>
+    );
   }
-
 };
 
 const styles = StyleSheet.create({

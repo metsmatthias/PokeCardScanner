@@ -1,6 +1,7 @@
 import { loadSettings, saveSettings } from "@/services/storage";
 import {
   addCardToSupabase,
+  clearCollectionFromSupabase,
   fetchCollectionFromSupabase,
   removeCardFromSupabase,
 } from "@/services/supabase";
@@ -60,6 +61,13 @@ export const CollectionProvider = ({
     await saveSettings({ currency: nextCurrency });
   };
 
+  const clearCollection = async () => {
+    const success = await clearCollectionFromSupabase();
+    if (success) {
+      setCollection([]);
+    }
+  };
+
   useEffect(() => {
     let cancel = false;
 
@@ -87,6 +95,7 @@ export const CollectionProvider = ({
         loading,
         addCard,
         removeCard,
+        clearCollection,
         toggleCurrency,
       }}
     >

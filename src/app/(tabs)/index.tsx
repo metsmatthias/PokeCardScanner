@@ -57,7 +57,7 @@ const Index = () => {
           <Text style={styles.summaryValue}>{collection.length}</Text>
         </View>
         <View style={{ alignItems: "flex-end" }}>
-          <Text style={styles.summaryLabel}>Totale worth</Text>
+          <Text style={styles.summaryLabel}>Total worth</Text>
           <Text style={styles.summaryValue}>
             {symbol} {totalValue.toFixed(2)}
           </Text>
@@ -96,9 +96,7 @@ const Index = () => {
           );
         }}
         ListEmptyComponent={
-          <Text style={styles.emptyText}>
-            Je collectie is nog leeg. Zoek of scan een kaart om te beginnen!
-          </Text>
+          <Text style={styles.emptyText}>Collection is empty.</Text>
         }
       />
     </SafeAreaView>

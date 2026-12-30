@@ -3,18 +3,13 @@ import CardInfoSection from "@/components/CardInfoSection";
 import CardmarketSection from "@/components/CardmarketSection";
 import CustomButton from "@/components/CustomButton";
 import { useCollection } from "@/context/CollectionContext";
-import { PokeCard } from "@/types/card";
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const CardDetailScreen = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { collection, removeCard } = useCollection();
-
-  const [apiCard, setApiCard] = useState<PokeCard | null>(null);
-  const [loading, setLoading] = useState(false);
 
   const card = collection.find((item) => item.id === id);
   if (!card) {

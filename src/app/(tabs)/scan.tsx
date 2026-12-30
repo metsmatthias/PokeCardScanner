@@ -152,6 +152,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     gap: 12,
     backgroundColor: "#F8FAFC",
+    paddingBottom: 110,
   },
   input: {
     backgroundColor: "#FFFFFF",
@@ -173,6 +174,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: "center",
     marginTop: 8,
+    marginBottom: 2,
   },
   scanButtonText: {
     color: "#FFFFFF",
