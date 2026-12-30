@@ -51,9 +51,17 @@ const ScanScreen = () => {
     setError(null);
 
     try {
-      let found = await searchCards(cardName, cardNumber); //zoekt eerst op beide factoren
-      if (found.length === 0 && cardNumber) {
-        //number is leeg dan zoekt die op naam
+      let found: PokeCard[] = [];
+
+      if (cardNumber) {
+        try {
+          found = await searchCards(cardName, cardNumber);
+        } catch {
+          // nummer faalt, gwn terug naar naam
+          found = [];
+        }
+      }
+      if (found.length === 0) {
         found = await searchCards(cardName);
       }
       setResults(found);
