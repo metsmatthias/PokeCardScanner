@@ -1,4 +1,5 @@
 import { useCollection } from "@/context/CollectionContext";
+import { exportCollectionToPdf } from "@/utils/pdfGenerator";
 import {
   Alert,
   SafeAreaView,
@@ -31,6 +32,13 @@ export default function SettingsScreen() {
         },
       ],
     );
+  };
+
+  const handleExportPdf = async () => {
+    const success = await exportCollectionToPdf(collection);
+    if (!success) {
+      Alert.alert("Could not generate PDF");
+    }
   };
 
   return (
@@ -80,7 +88,16 @@ export default function SettingsScreen() {
             </TouchableOpacity>
           </View>
         </View>
-
+        <View style={styles.section}>
+          <TouchableOpacity
+            style={styles.exportButton}
+            onPress={handleExportPdf}
+          >
+            <Text style={styles.exportButtonText}>
+              Export collection to PDF
+            </Text>
+          </TouchableOpacity>
+        </View>
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Collection</Text>
           <View style={styles.row}>
@@ -181,6 +198,17 @@ const styles = StyleSheet.create({
   },
   dangerButtonText: {
     color: "#DC2626",
+    fontSize: 15,
+    fontWeight: "700",
+  },
+  exportButton: {
+    backgroundColor: "#0F172A",
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: "center",
+  },
+  exportButtonText: {
+    color: "#FFFFFF",
     fontSize: 15,
     fontWeight: "700",
   },
