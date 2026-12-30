@@ -45,14 +45,18 @@ const ScanScreen = () => {
     }
   };
 
-  const handleCardScanned = async (cardName: string) => {
+  const handleCardScanned = async (cardName: string, cardNumber?: string) => {
     setShowCamera(false);
     setQuery(cardName);
     setLoading(true);
     setError(null);
 
     try {
-      const found = await searchCards(cardName);
+      let found = await searchCards(cardName, cardNumber); //zoekt eerst op beide factoren
+      if (found.length === 0 && cardNumber) {
+        //number is leeg dan zoekt die op naam
+        found = await searchCards(cardName);
+      }
       setResults(found);
     } catch (error) {
       setError("Error searching for card");

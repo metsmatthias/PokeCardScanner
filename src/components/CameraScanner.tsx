@@ -69,8 +69,13 @@ export default function CameraScanner({ onCardScanned }: CameraScannerProps) {
     // 3. Pak de eerste normale regel als kaartnaam (bijv. "Flareon")
     const lines = text
       .split("\n")
-      .map((l) => l.trim())
-      .filter((l) => l.length > 2 && !/^(BASIC|STAGE|MEGA|HP|\d)/i.test(l));
+      .map((l) =>
+        l
+          .replace(/^(BASIC|BASIS|STAGE\s*\d?|MEGA|EX|GX|VMAX|VSTAR)\b\s*/i, "")
+          .replace(/\s+(EX|EY|GX|B)$/i, "")
+          .trim(),
+      )
+      .filter((l) => l.length > 2 && !/^(HP|\d)/i.test(l));
 
     const cardName = lines[0];
 
